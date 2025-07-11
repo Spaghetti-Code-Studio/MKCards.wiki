@@ -34,3 +34,6 @@ Click the "Run" icon in the upper right corner:
 <img width="463" height="246" alt="image" src="https://github.com/user-attachments/assets/9b1682d2-3945-4a32-944a-acb4cf04f1a0" />
 
 This will start the the server (and the default selected browser) automatically.
+
+> It might seem like there is a large number of errors at startup, this can be resolved by loading the `_Imports.razor` file located at: <br>
+`/MKCards/MKCards/MKCards.Client/_Imports.razor`.
