@@ -64,6 +64,10 @@ These commands:
 * Generate SQL code from C# data models,
 * apply the generated schema to the connected MariaDB database.
 
+However, note that our repository already contains up-to-date migrations for MariaDB (MySQL), so generating new migrations might be needed only for different database system, such as Microsoft SQL Server.
+
+What's more, our code applies all migrations automatically. So in case you use MySQL, you can run web server with no commands for migrations at all!
+
 ## Conclusion
 
 At this point, you should be able to run the local web application connected to your MariaDB instance.
