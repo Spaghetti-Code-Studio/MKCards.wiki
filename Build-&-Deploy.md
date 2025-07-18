@@ -3,8 +3,8 @@
 To build this application with VS Code, you need:
 
 [.NET 8.0 SDK + ASP.NET Core Runtime 8](https://dotnet.microsoft.com/en-us/download/dotnet/8.0)
-> Current tested versions: SDK 8.0.412 + ASP.NET Core Runtime 8.0.18  
-> Current deployed versions: SDK 8.0.400 + ASP.NET Core Runtime 8.0.8
+> Current tested versions: SDK 8.0.400 + ASP.NET Core Runtime 8.0.8 \
+> Current deployed versions: SDK 8.0.412 + ASP.NET Core Runtime 8.0.18  
 
 It is also strongly recommended to install:
 
@@ -32,7 +32,7 @@ Navigate to the file `/MKcards/MKcards.Server/Program.cs`
 
 Click the "Run" icon in the upper right corner:
 
-<img width="463" height="246" alt="image" src="https://github.com/user-attachments/assets/9b1682d2-3945-4a32-944a-acb4cf04f1a0" />
+<img width="466" height="259" alt="image" src="https://github.com/user-attachments/assets/eb825185-bfb7-4241-ae67-b4bfcca46e74" />
 
 This will start the server and the default selected browser automatically.
 
@@ -40,20 +40,19 @@ This will start the server and the default selected browser automatically.
 
 # Deploy
 
-Deployment has only been tested to work with Visual Studio. This also provides the convenience of directly uploading files to the server over FTP/FTPS where applicable. The settings used for publishing were:
+Deployment has been tested to work with both Visual Studio and purely though the terminal using `dotnet`. The former provides a intuitive visual interface for the publishing and also provides the convenience of directly uploading files to the server over FTP/FTPS where applicable. The settings used for publishing were:
 
 - Runtime Identifier: `win-x86`
 - Target Framework: `net8.0`
 - Self-contained: `true`
 
-It may be possible to disable the self-contained option, which will result in a significantly smaller publish folder size, but this requires that runtime dependencies be fully handled by the remote server.
+It may be possible to disable the self-contained option, which will result in a significantly smaller publish folder size, but this requires that runtime dependencies be fully handled by the remote server. The project is configured to accept any 8.0.x version of the ASP.NET runtime so it might be necessary to confirm the exact patch to prevent version mismatch.
 
 During publishing, there should be a prompt to generate the connection string for database access. If not, edit the `appsettings.json` file located in the root of the publish folder to contain the correct database connection information.
 
 After publishing, to enable logging of server stdout, set the `stdoutLogEnabled` field to `true` in the `web.config` file.
 
-Currently, deploying with VS Code appears to cause issues with server communication, completely preventing the loading of pages that require SignalR interaction. The current command used (for archiving purposes) is:
-
+The current command used for publishing:
 ```
 dotnet publish -c Release -r win-x86 --self-contained true -o ~/path/to/publish-folder
 ```
