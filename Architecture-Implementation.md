@@ -15,8 +15,10 @@ Program.cs then registers another singleton ```IGameService```, which needs to b
 * ```ICard``` has two properties ```FrontFace``` and ```BackFace``` representing its SVG graphics.
 * ```IDeck``` is a group of cards. ```IDeck``` can grow in the game.
 * ```IActor```
-* ```ISlot``` keeps a data structure of actors and a data structure of associated cards. All actors have access to the cards in the slot in which they belong to and can make a move above them. Also, each slot can be chosen not to be rendered by a boolean property ```Hidden```. Note that cards are therefore always visible/existing; the only exception is when the slot is hidden, or when a special `ISlotConfiguration``` is applied.
-* ```ISlotConfiguration``` affects how actors can manipulate cards in the slot and how cards are rendered: which cards (and which faces) are visible to whom. For instance, ```Pile``` is implemented using a stack, which means that actors in the slot are capable of choosing only the one uppermost card, and also only the uppermost card is rendered. The default orientation is ```Fan```, where there is only one actor per slot, and the rendering/facing policy is set that only actors from the slot can see the front face.
+* ```ISlot``` keeps a data structure of actors and a data structure of associated cards. All actors have access to the cards in the slot in which they belong to and can make a move above them. Also, each slot can be chosen not to be rendered by a boolean property ```Hidden``` (imagine, for example discarded cards pile). Note that cards are therefore always visible/existing; the only exception is when the slot is hidden, or when a special ```ISlotConfiguration``` is applied.
+* ```ISlotConfiguration``` affects how actors can manipulate cards in the slot and how cards are rendered: which cards (and which faces) are visible to whom. For instance, ```Pile``` is implemented using a stack, which means that actors in the slot are capable of choosing only the one uppermost card, and also only the uppermost card is rendered. The default orientation for a single actor slot is ```Fan```, where there is only one actor per slot, and the rendering/facing policy is set so that only actors from the slot can see the front face.
+
+It has also `Geometry``` property, which sets how it is positioned in the visualizer itself (to be discussed, not that crucial now).
 
 Possible implementation:
 ```
@@ -28,8 +30,8 @@ interface ISlotConfiguration
 
 class HiddenHandConfiguration : ISlotConfiguration
 {
-    public bool CanActorSeeCardFace(IActor viewer, ISlot slot, IPlayingCard card)
-        => slot.Actors.Contains(viewer); // only the actor in the slot sees it
+    public bool CanActorSeeCardFrontFace(IActor viewer, ISlot slot, IPlayingCard card)
+        => slot.Actors.Contains(viewer);
 
     public bool CanActorManipulateCard(IActor actor, ISlot slot, IPlayingCard card)
         => slot.Actors.Contains(actor);
@@ -37,7 +39,7 @@ class HiddenHandConfiguration : ISlotConfiguration
 
 class PublicPileConfiguration : ISlotConfiguration
 {
-    public bool CanActorSeeCardFace(IActor viewer, ISlot slot, IPlayingCard card)
+    public bool CanActorSeeCardFrontFace(IActor viewer, ISlot slot, IPlayingCard card)
         => card == slot.Cards.Last(); // only top card is visible
 
     public bool CanActorManipulateCard(IActor actor, ISlot slot, IPlayingCard card)
